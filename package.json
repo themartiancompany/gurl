@@ -1,8 +1,8 @@
-{ "name": "evm-deployer",
+{ "name": "gurl.js",
   "version":
     "0.0.1",
   "description":
-    "Solidity smart contracts deployer for Ethereum Virtual Machine (EVM) compatible blockchain networks.",
+    "Ur curl.",
   "funding": {
     "type":
       "patreon",
@@ -10,7 +10,7 @@
       "https://patreon.com/tallero"
   },
   "man": [
-    "./man/evm-deployer.1"
+    "./man/gurl.1"
   ],
   "files": [
     "AUTHORS.rst",
@@ -18,9 +18,9 @@
     "README.md",
     "dist",
     "lib",
-    "libevm-deployer",
-    "libevm-deployer.webpack.config.js",
-    "evm-deployer",
+    "libgurl",
+    "libgurl.webpack.config.js",
+    "gurl",
     "fs-worker.webpack.config.js",
     "package.json",
     "serve.json",
@@ -42,7 +42,7 @@
     "type":
       "git",
     "url":
-      "git+https://github.com/themartiancompany/evm-deployer.js.git"
+      "git+https://github.com/themartiancompany/gurl.git"
   },
   "license":
     "AGPL-3.0-or-later",
