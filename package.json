@@ -33,10 +33,10 @@
     "ethereum"
   ],
   "homepage":
-    "https://github.com/themartiancompany/evm-deployer",
+    "https://github.com/themartiancompany/gurl",
   "bugs": {
     "url":
-      "https://github.com/themartiancompany/evm-deployer.js/issues"
+      "https://github.com/themartiancompany/gurl/issues"
   },
   "repository": {
     "type":
@@ -89,8 +89,6 @@
   "optionalDependencies": {
   },
   "overrides": {
-    "evm-deployer":
-      "^0.0.1",
     "evm-wallet.js":
       "^0.0.45",
     "evm-chains-info":
@@ -101,11 +99,11 @@
   "type":
     "commonjs",
   "main":
-    "libevm-deployer",
+    "libgurl",
   "bin":
     { 
-      "evm-deployer":
-        "evm-deployer"
+      "gurl":
+        "gurl"
     },
   "yargs": {
     "parse-numbers":
@@ -115,11 +113,11 @@
   },
   "scripts": {
     "build-bin":
-      "npx webpack --mode 'production' --config 'webpack.config.cjs' --stats-error-details && mv 'evm-deployer.js' 'dist/evm-deployer'",
+      "npx webpack --mode 'production' --config 'webpack.config.cjs' --stats-error-details && mv 'gurl.js' 'dist/gurl'",
     "build-fs-worker":
-      "npx webpack --mode 'production' --config 'fs-worker.webpack.config.cjs' --stats-error-details && cp 'fs-worker.js' 'dist/evm-deployer' && cp 'fs-worker.js' 'dist/libevm-deployer'",
+      "npx webpack --mode 'production' --config 'fs-worker.webpack.config.cjs' --stats-error-details && cp 'fs-worker.js' 'dist/gurl' && cp 'fs-worker.js' 'dist/libgurl'",
     "build-lib":
-      "npx webpack --mode 'production' --config 'libevm-deployer.webpack.config.cjs' --stats-error-details && mv 'libevm-deployer.js' 'dist/libevm-deployer'",
+      "npx webpack --mode 'production' --config 'libgurl.webpack.config.cjs' --stats-error-details && mv 'libgurl.js' 'dist/libgurl'",
     "build":
       "npm run lint && npm run build-fs-worker && npm run build-lib && npm run build-bin",
     "lint":
@@ -127,7 +125,7 @@
     "publish-pnm":
       "npm run build && npm publish --access public",
     "start":
-      "npx safely-serve 'dist/evm-deployer' --port 3000 --https --no-cache",
+      "npx safely-serve 'dist/gurl' --port 3000 --https --no-cache",
     "test":
       "echo \"Error: no test specified\" && exit 1"
   }

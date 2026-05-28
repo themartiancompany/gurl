@@ -26,8 +26,8 @@
 
 SHELL=bash
 PREFIX ?= /usr/local
-_PROJECT_NPM=evm-deployer
-_PROJECT=$(_PROJECT_NPM)
+_PROJECT=gurl
+_PROJECT_NPM=$(_PROJECT).js
 _NAMESPACE=themartiancompany
 DOC_DIR=$(DESTDIR)$(PREFIX)/share/doc/$(_PROJECT)
 USR_DIR=$(DESTDIR)$(PREFIX)
@@ -58,15 +58,15 @@ NPM_FILES=\
   "AUTHORS.rst" \
   "dist" \
   "lib" \
-  "evm-deployer" \
+  "$(_PROJECT)" \
   "eslint.config.mjs" \
   "fs-worker.webpack.config.cjs" \
-  "libevm-deployer" \
-  "libevm-deployer.webpack.config.cjs" \
+  "lib$(_PROJECT)" \
+  "lib$(_PROJECT).webpack.config.cjs" \
   "package.json" \
   "webpack.config.cjs"
 
-all: build-man build-npm
+all: build-npm
 
 check: eslint
 
@@ -134,8 +134,8 @@ build-man:
 
 build-npm:
 
-	make \
-	  build-man
+	# make \
+	#   build-man
 	for _file in $(NPM_FILES); do \
 	  if [[ -d "$${_file}" ]]; then \
 	    mkdir \
@@ -173,12 +173,12 @@ build-npm:
 	  "."; \
 	chmod \
 	  +x \
-	  "evm-deployer"; \
+	  "$(_PROJECT)"; \
 	npm \
 	  pack; \
 	chmod \
 	  +x \
-	  "evm-deployer"; \
+	  "$(_PROJECT)"; \
 	mv \
 	  "$(_PROJECT_NPM)-$${_version}.tgz" \
 	  ".."
